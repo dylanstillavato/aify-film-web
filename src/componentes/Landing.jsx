@@ -1,15 +1,18 @@
+const REPO = 'https://github.com/dylanstillavato/aify-film'
+const DESCARGA = `${REPO}/releases/latest/download`
+
 const BLOQUES = [
   {
-    titulo: 'Editor',
-    texto: 'Timeline con pistas, cortes, velocidad, color, audio y subtítulos. Exporta en 9:16 para Instagram y TikTok.',
+    titulo: 'Montas tú',
+    texto: 'Línea de tiempo con cortes, b-roll, color por clip, música y efectos. Cortas también desde el texto: borras una frase y desaparece del vídeo.',
   },
   {
-    titulo: 'Tu IA',
-    texto: 'Deja indicaciones como «gancho: 0:12» o «corta los silencios» y tu propio Claude monta el vídeo con los comandos del editor.',
+    titulo: 'Tu Claude propone',
+    texto: 'Mientras montas, tu propio Claude te propone ganchos, el caption y las palabras a destacar. Los subtítulos salen palabra a palabra, de tres en tres o por frase.',
   },
   {
-    titulo: 'Programar en @Social',
-    texto: 'Del timeline al calendario de tu cliente sin descargar nada. Elige día y hora, escribe el copy y listo.',
+    titulo: 'Plantillas y @Social',
+    texto: 'Una plantilla por cliente con su letra, su color y sus reglas. Exportas en 9:16, 16:9 o 4:3 y lo programas en @Social sin salir del editor.',
   },
 ]
 
@@ -58,18 +61,25 @@ export default function Landing() {
         <a className="barra-marca" href="/"><img className="landing-marca" src="/marca/arroba-film-claro.svg" alt="@Film" /></a>
         <nav className="landing-nav">
           <a className="landing-enlace" href="https://pictures.useaify.app">@Pictures</a>
-          <a className="landing-enlace landing-abrir" href="/app/">Abrir el editor</a>
+          <a className="landing-enlace" href={REPO}>GitHub</a>
+          <a className="landing-enlace landing-abrir" href="#descargar">Descargar</a>
         </nav>
       </header>
 
       <section className="landing-hero">
         <div className="landing-hero-texto">
-          <p className="landing-etiqueta">Gratis. En tu navegador.</p>
-          <h1>El editor de vídeo gratis para gestores de redes</h1>
+          <p className="landing-etiqueta">Para Mac. Gratis y de código abierto.</p>
+          <h1>El editor de vídeo para gestores de redes</h1>
           <p className="landing-sub">
-            Monta tus reels en el navegador con timeline, subtítulos y color. Deja tus indicaciones y tu propio Claude hace los cortes. Luego, prográmalos en @Social.
+            Montas tú, a mano, con línea de tiempo. Tu propio Claude te propone ganchos, subtítulos y caption mientras cortas. Luego lo programas en @Social.
           </p>
-          <a className="landing-boton-azul" href="/app/">Abrir el editor</a>
+          <div className="landing-descargas" id="descargar">
+            <a className="landing-boton-azul" href={`${DESCARGA}/aify-film-mac-apple.dmg`}>Descargar para Mac con chip Apple</a>
+            <a className="landing-boton-claro" href={`${DESCARGA}/aify-film-mac-intel.dmg`}>Mac con Intel</a>
+          </div>
+          <p className="landing-nota">
+            ¿No sabes cuál es el tuyo? Menú Apple → Acerca de este Mac: si pone «Chip Apple M…», el primero; si pone «Procesador Intel», el segundo. <a href={REPO}>Ver el código en GitHub</a>
+          </p>
         </div>
         <DibujoMontaje />
       </section>
@@ -85,17 +95,14 @@ export default function Landing() {
 
       <section className="landing-instalar">
         <div className="landing-instalar-texto">
-          <p className="landing-etiqueta">Como una app de verdad</p>
-          <h2>Instálalo en tu ordenador desde Chrome</h2>
-          <p className="landing-sub">
-            @Film se instala como una app más: con su icono en el Dock o en el escritorio, en su propia ventana y sin pestañas. Sin descargas ni instaladores.
-          </p>
+          <p className="landing-etiqueta">Primera vez</p>
+          <h2>Cómo abrirlo</h2>
           <ol className="landing-pasos">
-            <li><strong>Abre el editor</strong> en Chrome o Edge.</li>
-            <li>Pulsa el icono de <strong>Instalar</strong> que aparece a la derecha de la barra de direcciones (o en el menú, <strong>Guardar y compartir → Instalar página como app</strong>).</li>
-            <li>Listo: lo encuentras en tus aplicaciones con la <strong>F</strong> de @Film. En Safari, <strong>Archivo → Añadir al Dock</strong>.</li>
+            <li>Abre el <strong>.dmg</strong> y arrastra <strong>@Film</strong> a Aplicaciones.</li>
+            <li>La primera vez, <strong>clic derecho en @Film → Abrir</strong>. Si macOS no te deja, ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong>Abrir igualmente</strong>. Pasa porque la app aún no está firmada con Apple.</li>
+            <li>Para la IA, instala <strong>Claude Code</strong> y entra con tu cuenta: @Film usa tu Claude y tu plan, sin claves ni cuotas aparte.</li>
+            <li>Para cortar por el texto, en la Terminal: <code>brew install whisper-cpp</code>.</li>
           </ol>
-          <a className="landing-boton-azul" href="/app/">Abrir el editor e instalarlo</a>
         </div>
         <div className="landing-dock" aria-hidden="true">
           <div className="landing-dock-ventana">
@@ -105,20 +112,23 @@ export default function Landing() {
           <div className="landing-dock-barra">
             <div className="landing-dock-app landing-dock-gris" />
             <div className="landing-dock-app landing-dock-gris" />
-            <img className="landing-dock-app" src="/app/icono-512.png" alt="" />
+            <img className="landing-dock-app" src="/marca/icono-film.png" alt="" />
             <div className="landing-dock-app landing-dock-gris" />
           </div>
         </div>
       </section>
 
       <section className="landing-promesa">
-        <h2>Gratis. En tu navegador. Tus vídeos no salen de tu ordenador.</h2>
-        <p>Sin tarjeta y sin instaladores: se abre en el navegador o se instala como app. La IA es la tuya: tu Claude, con tu plan.</p>
-        <a className="landing-boton-azul" href="/app/">Abrir el editor</a>
+        <h2>Gratis y de código abierto. Tus vídeos no salen de tu Mac.</h2>
+        <p>Todo se monta y se exporta en tu ordenador. La IA es la tuya: tu Claude, con tu plan.</p>
+        <div className="landing-descargas landing-descargas-centro">
+          <a className="landing-boton-azul" href={`${DESCARGA}/aify-film-mac-apple.dmg`}>Descargar para Mac con chip Apple</a>
+          <a className="landing-boton-claro landing-boton-oscuro" href={`${DESCARGA}/aify-film-mac-intel.dmg`}>Mac con Intel</a>
+        </div>
       </section>
 
       <footer className="landing-pie">
-        @Film es de <a href="https://www.useaify.app">Aify</a>, el CRM para gestores de redes. Basado en <a href="https://github.com/storytold/filmcraft">FilmCraft</a>.
+        @Film es de <a href="https://www.useaify.app">Aify</a>, el CRM para gestores de redes. Código abierto con licencia AGPL en <a href={REPO}>GitHub</a>.
       </footer>
     </div>
   )

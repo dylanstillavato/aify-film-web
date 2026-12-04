@@ -154,3 +154,20 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 820px) {
   .landing-instalar { grid-template-columns: 1fr; gap: 28px; }
 }
+
+.landing-descargas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.landing-descargas-centro { justify-content: center; }
+.landing-boton-claro {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--radio); text-decoration: none;
+  font-weight: 600; color: var(--text-primary); background: var(--bg-secondary); border: 1px solid var(--border-color);
+}
+.landing-boton-claro:hover { background: var(--border-color); }
+.landing-boton-oscuro { background: rgba(255,255,255,.1); color: #FFFFFF; border-color: transparent; }
+.landing-boton-oscuro:hover { background: rgba(255,255,255,.18); }
+.landing-nota { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-secondary); max-width: 36em; }
+.landing-nota a { color: var(--accent-blue); }
+.landing-pasos code { background: var(--bg-secondary); padding: 1px 6px; border-radius: 5px; font-size: 15px; }
+@media (max-width: 480px) {
+  .landing-nav { gap: 12px; }
+  .landing-nav .landing-enlace:first-child { display: none; }
+}
